@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Smart Money Manager</title>
+
+    <meta name="description" content="SpendWise helps you track income, expenses and manage your money efficiently.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css?v=8">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <span>SpendWise<span class="logo-dot">.</span></span>
+        </div>
+
+        <div class="header-right">
+            <span class="header-label">PERSONAL FINANCE</span>
+
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <div>
+                <span class="welcome-label">YOUR FINANCIAL SPACE</span>
+
+                <h1>Money, managed <span>beautifully.</span></h1>
+
+                <p>Every rupee has a purpose. Track it, understand it, grow it.</p>
+            </div>
+
+            <div class="date-box">
+                <span>📅</span>
+                <p id="currentDate"></p>
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="summary-grid">
+
+            <article class="summary-card income-card">
+
+                <div class="card-top">
+                    <span>Total Income</span>
+                    <span class="card-icon">↗</span>
+                </div>
+
+                <h2 id="totalIncome">₹0.00</h2>
+
+                <p>Money coming in</p>
+
+                <div class="card-decoration"></div>
+
+            </article>
+
+
+            <article class="summary-card expense-card">
+
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <span class="card-icon">↘</span>
+                </div>
+
+                <h2 id="totalExpense">₹0.00</h2>
+
+                <p>Money going out</p>
+
+                <div class="card-decoration"></div>
+
+            </article>
+
+
+            <article class="summary-card balance-card">
+
+                <div class="card-top">
+                    <span>Available Balance</span>
+                    <span class="card-icon">₹</span>
+                </div>
+
+                <h2 id="totalBalance">₹0.00</h2>
+
+                <p>Your financial position</p>
+
+                <div class="card-decoration"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+        <section class="content-grid">
+
+
+            <!-- ADD TRANSACTION -->
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">NEW ENTRY</span>
+                        <h2>Add Transaction</h2>
+                        <p>Record your money movement.</p>
+                    </div>
+
+                    <div class="heading-icon">✦</div>
+
+                </div>
+
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+
+                        <label for="description">Description</label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Monthly Salary"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="amount">Amount (₹)</label>
+
+                        <div class="amount-wrapper">
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="0.00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="type">Transaction Type</label>
+
+                        <select id="type" required>
+
+                            <option value="">Choose transaction type</option>
+
+                            <option value="income">Income</option>
+
+                            <option value="expense">Expense</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category" required>
+
+                            <option value="">Choose category</option>
+
+                            <option value="Salary">Salary</option>
+                            <option value="Business">Business</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Education">Education</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Health">Health</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="date">Transaction Date</label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <p id="errorMessage" class="error-message" role="alert"></p>
+
+
+                    <button type="submit" class="submit-btn">
+
+                        <span>+</span> Add Transaction
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- TRANSACTION HISTORY -->
+            <section class="history-section">
+
+                <div class="section-heading history-heading">
+
+                    <div>
+                        <span class="section-label">YOUR ACTIVITY</span>
+                        <h2>Transaction History</h2>
+                        <p>Keep an eye on where your money goes.</p>
+                    </div>
+
+                    <div class="history-icon">⌁</div>
+
+                </div>
+
+
+                <div class="history-toolbar">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="🔍 Search transactions..."
+                        aria-label="Search transactions"
+                    >
+
+                    <select id="filterType" aria-label="Filter transactions">
+
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="transaction-list" id="transactionList">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">₹</div>
+
+                        <h3>Your story starts here</h3>
+
+                        <p>Add your first transaction to see your activity.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="history-footer">
+                    <span id="transactionCount">0 transactions</span>
+                    <span>Updated automatically ✦</span>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">SpendWise<span>.</span></div>
+
+        <p>Designed for smarter financial decisions.</p>
+
+        <p>© 2026 SpendWise. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
